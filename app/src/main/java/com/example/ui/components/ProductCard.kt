@@ -242,6 +242,13 @@ fun colorSwatchForName(name: String): androidx.compose.ui.graphics.Color {
         "espresso" in lower || "cognac" in lower || "camel" in lower -> androidx.compose.ui.graphics.Color(0xFF6B4423)
         "gold" in lower -> androidx.compose.ui.graphics.Color(0xFFD4AF37)
         "silver" in lower -> androidx.compose.ui.graphics.Color(0xFFC4C7CE)
+        "emerald" in lower -> androidx.compose.ui.graphics.Color(0xFF0E6B50)
+        "teal" in lower -> androidx.compose.ui.graphics.Color(0xFF14545A)
+        "forest" in lower || "green" in lower -> androidx.compose.ui.graphics.Color(0xFF214A36)
+        "burgundy" in lower || "maroon" in lower -> androidx.compose.ui.graphics.Color(0xFF5D1D28)
+        "navy" in lower -> androidx.compose.ui.graphics.Color(0xFF1E2D45)
+        "orange" in lower || "rust" in lower -> androidx.compose.ui.graphics.Color(0xFFD3632C)
+        "grey" in lower || "gray" in lower -> androidx.compose.ui.graphics.Color(0xFF8C8F94)
         else -> androidx.compose.ui.graphics.Color(0xFF9F8C6C)
     }
 }

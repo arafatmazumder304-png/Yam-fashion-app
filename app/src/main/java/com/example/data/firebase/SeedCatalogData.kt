@@ -11,7 +11,8 @@ object SeedCatalogData {
         return try {
             val existingProducts = db.collection("products").limit(1).get().await()
             if (!existingProducts.isEmpty) {
-                return Result.success(false)
+                val addedDemos = ensureDemoProductsPresent(db)
+                return Result.success(addedDemos)
             }
 
             val batch = db.batch()
@@ -252,7 +253,7 @@ object SeedCatalogData {
                     "createdAt" to FieldValue.serverTimestamp(),
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
-            )
+            ) + demoStreetwearProducts()
             products.forEach { (id, data) ->
                 batch.set(db.collection("products").document(id), data)
             }
@@ -340,4 +341,117 @@ object SeedCatalogData {
             Result.failure(e)
         }
     }
+
+    private suspend fun ensureDemoProductsPresent(db: FirebaseFirestore): Boolean {
+        val demos = demoStreetwearProducts()
+        val batch = db.batch()
+        var missingCount = 0
+        for ((docId, payload) in demos) {
+            val snap = db.collection("products").document(docId).get().await()
+            if (!snap.exists()) {
+                batch.set(db.collection("products").document(docId), payload)
+                missingCount++
+            }
+        }
+        if (missingCount > 0) {
+            batch.commit().await()
+            return true
+        }
+        return false
+    }
+
+    private fun demoStreetwearProducts(): List<Pair<String, Map<String, Any>>> = listOf(
+        "prod_emerald_mountain_hoodie" to mapOf(
+            "title" to "Alpine Ridge Graphic Hoodie",
+            "brand" to "Yam Fashion",
+            "description" to "Relaxed-fit pullover hoodie featuring bold alpine line-art back print. Crafted in a structured 71% cotton / 29% polyester French terry blend for crisp drape and warmth.",
+            "categoryId" to "cat_men",
+            "categoryName" to "Men",
+            "originalPrice" to 88.0,
+            "discountedPrice" to 72.0,
+            "imageUrls" to listOf("drawable:img_demo_emerald_hoodie", "drawable:img_demo_fearless_hoodie"),
+            "sizes" to listOf("S", "M", "L", "XL"),
+            "colors" to listOf("Emerald", "Black", "Teal", "Rust Orange"),
+            "stockCount" to 28,
+            "rating" to 4.9,
+            "reviewCount" to 34,
+            "salesCount" to 124,
+            "featured" to true,
+            "trending" to true,
+            "newArrival" to true,
+            "flashSale" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_fearless_hoodie" to mapOf(
+            "title" to "Fearless Heavyweight Hoodie",
+            "brand" to "Yam Fashion",
+            "description" to "Limited-edition drop-shoulder hoodie in 100% heavyweight combed cotton fleece with minimalist chest typography and structured kangaroo pocket.",
+            "categoryId" to "cat_men",
+            "categoryName" to "Men",
+            "originalPrice" to 95.0,
+            "discountedPrice" to 79.0,
+            "imageUrls" to listOf("drawable:img_demo_fearless_hoodie"),
+            "sizes" to listOf("S", "M", "L", "XL"),
+            "colors" to listOf("Black", "Charcoal"),
+            "stockCount" to 14,
+            "rating" to 4.9,
+            "reviewCount" to 42,
+            "salesCount" to 156,
+            "featured" to true,
+            "trending" to true,
+            "newArrival" to true,
+            "flashSale" to false,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_destiny_sweatshirt" to mapOf(
+            "title" to "Destiny Kanji Crewneck Sweatshirt",
+            "brand" to "Threads Wrld",
+            "description" to "Heavyweight brushed-fleece crewneck sweatshirt in deep teal with minimalist Kanji chest graphic. Engineered with ribbed cuffs and relaxed streetwear silhouette.",
+            "categoryId" to "cat_men",
+            "categoryName" to "Men",
+            "originalPrice" to 78.0,
+            "discountedPrice" to 64.0,
+            "imageUrls" to listOf("drawable:img_demo_destiny_sweatshirt"),
+            "sizes" to listOf("XS", "S", "M", "L", "XL", "XXL"),
+            "colors" to listOf("Teal", "Black", "Forest"),
+            "stockCount" to 32,
+            "rating" to 4.8,
+            "reviewCount" to 27,
+            "salesCount" to 108,
+            "featured" to true,
+            "trending" to true,
+            "newArrival" to true,
+            "flashSale" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        ),
+        "prod_burgundy_quarterzip" to mapOf(
+            "title" to "Winter Quarter-Zip Fleece Pullover",
+            "brand" to "Xen Xine",
+            "description" to "Structured winter collar sweatshirt with brushed metal quarter-zip closure and warm double-knit fleece interior. Limited 80-piece seasonal release.",
+            "categoryId" to "cat_men",
+            "categoryName" to "Men",
+            "originalPrice" to 92.0,
+            "discountedPrice" to 76.0,
+            "imageUrls" to listOf("drawable:img_demo_quarterzip_sweatshirt"),
+            "sizes" to listOf("S", "M", "L", "XL"),
+            "colors" to listOf("Burgundy", "Black", "Charcoal", "Grey", "Cream", "Forest", "Navy"),
+            "stockCount" to 80,
+            "rating" to 4.9,
+            "reviewCount" to 39,
+            "salesCount" to 132,
+            "featured" to true,
+            "trending" to true,
+            "newArrival" to true,
+            "flashSale" to true,
+            "active" to true,
+            "createdAt" to FieldValue.serverTimestamp(),
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+    )
 }

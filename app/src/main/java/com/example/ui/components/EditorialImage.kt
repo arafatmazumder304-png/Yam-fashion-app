@@ -24,6 +24,10 @@ fun resolveLocalDrawableRes(imageKey: String): Int? = when (imageKey.trim()) {
     "drawable:img_collection_men" -> R.drawable.img_collection_men
     "drawable:img_collection_accessories" -> R.drawable.img_collection_accessories
     "drawable:ic_maison_noir_mark" -> R.drawable.ic_maison_noir_mark
+    "drawable:img_demo_emerald_hoodie" -> R.drawable.img_demo_emerald_hoodie
+    "drawable:img_demo_fearless_hoodie" -> R.drawable.img_demo_fearless_hoodie
+    "drawable:img_demo_destiny_sweatshirt" -> R.drawable.img_demo_destiny_sweatshirt
+    "drawable:img_demo_quarterzip_sweatshirt" -> R.drawable.img_demo_quarterzip_sweatshirt
     else -> null
 }
 
