@@ -1,0 +1,6 @@
+{
+  "name": "Yam Fashion",
+  "description": "Minimalist luxury fashion e-commerce store with editorial collections, smart filtering, multi-step checkout, order tracking, and admin catalog management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

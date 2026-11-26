@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Yam Fashion</string>
+    <string name="brand_tagline">Architectural Minimalism. Timeless Craft.</string>
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="nav_home">Atelier</string>
+    <string name="nav_explore">Catalog</string>
+    <string name="nav_wishlist">Saved</string>
+    <string name="nav_bag">Bag</string>
+    <string name="nav_profile">Account</string>
+    <string name="admin_portal">Admin Atelier</string>
+</resources>
